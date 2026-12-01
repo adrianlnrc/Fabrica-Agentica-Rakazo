@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Loja Mini</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <header>
+    <h1>Loja Mini</h1>
+    <nav>
+      <span id="usuario-logado"></span>
+      <a id="link-pedidos" href="pedidos.html">Meus pedidos</a>
+      <button id="sair">Sair</button>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2>Produtos</h2>
+      <p id="status">Carregando produtos...</p>
+      <ul id="produtos"></ul>
+    </section>
+    <section>
+      <h2>Carrinho</h2>
+      <ul id="carrinho"></ul>
+      <p>Total: <strong id="total">R$ 0,00</strong></p>
+      <button id="finalizar">Finalizar pedido</button>
+      <p id="mensagem"></p>
+    </section>
+  </main>
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

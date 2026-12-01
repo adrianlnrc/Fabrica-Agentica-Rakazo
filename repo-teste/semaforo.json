@@ -1,0 +1,12 @@
+{
+  "vermelho": {
+    "caminhos": ["*auth*", "*pagamento*", "migrations/*", "requirements*.txt", "package.json", "package-lock.json",
+                 ".github/*", "semaforo.json", "verify/check.sh", ".claude/settings.json"],
+    "palavras_no_diff": ["authorize_payment", "PAYMENT_", "senha", "SESSIONS", "USERS"]
+  },
+  "amarelo": {
+    "caminhos": ["server.py"],
+    "palavras_no_diff": ["threading", "Lock", "Idempotency"],
+    "linhas_alteradas_acima": 300
+  }
+}

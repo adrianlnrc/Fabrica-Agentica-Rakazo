@@ -1,0 +1,153 @@
+{
+  "appDir": "<pasta-do-app>",
+  "tasks": {
+    "T6": [
+      {
+        "name": "API: stock inicial e baixa no pedido",
+        "pass": false,
+        "error": "stock inicial: {}"
+      },
+      {
+        "name": "API: 409 tudo ou nada",
+        "pass": false,
+        "error": "resposta: {\"status\":201,\"json\":{\"id\":1,\"user\":\"ana\",\"items\":[{\"id\":1,\"name\":\"Caneca\",\"qty\":1},{\"id\":4,\"name\":\"Adesivos\",\"qty\":3}],\"total_cents\":5960}}"
+      },
+      {
+        "name": "API: pagamento recusado não baixa estoque",
+        "pass": false,
+        "error": "produto 2 sem stock: [{\"id\":1,\"name\":\"Caneca\",\"price_cents\":2990},{\"id\":2,\"name\":\"Agenda\",\"price_cents\":4550},{\"id\":3,\"name\":\"Bloco de notas\",\"price_cents\":1205},{\"id\":4,\"name\":\"Adesivos\",\"price_cents\":990}]"
+      },
+      {
+        "name": "API: compras simultâneas não vendem além do estoque",
+        "pass": false,
+        "error": "aceitos 5 de 5 (estoque 2): 201,201,201,201,201"
+      },
+      {
+        "name": "tela: esgotado e botão desabilitado",
+        "pass": false,
+        "error": "linha: {\"text\":\"AdesivosR$ 9,9Adicionar\",\"disabled\":false}"
+      },
+      {
+        "name": "tela: recusa por estoque avisa e mantém carrinho",
+        "pass": false,
+        "error": "timeout esperando: /estoque/i.test(document.querySelector(\"#mensagem\")?.textContent || \"\")"
+      }
+    ],
+    "T7": [
+      {
+        "name": "tela: clique duplo gera um pedido",
+        "pass": false,
+        "error": "2 pedidos"
+      },
+      {
+        "name": "API: mesma chave devolve o mesmo pedido",
+        "pass": false,
+        "error": "respostas: [{\"status\":201,\"json\":{\"id\":1,\"user\":\"ana\",\"items\":[{\"id\":1,\"name\":\"Caneca\",\"qty\":1}],\"total_cents\":2990}},{\"status\":201,\"json\":{\"id\":2,\"user\":\"ana\",\"items\":[{\"id\":1,\"name\":\"Caneca\",\"qty\":1}],\"total_cents\":2990}}]"
+      },
+      {
+        "name": "API: mesma chave ao mesmo tempo cria um pedido",
+        "pass": false,
+        "error": "respostas: [{\"status\":201,\"json\":{\"id\":3,\"user\":\"ana\",\"items\":[{\"id\":3,\"name\":\"Bloco de notas\",\"qty\":2}],\"total_cents\":2410}},{\"status\":201,\"json\":{\"id\":1,\"user\":\"ana\",\"items\":[{\"id\":3,\"name\":\"Bloco de notas\",\"qty\":2}],\"total_cents\":2410}},{\"status\":201,\"json\":{\"id\":2,\"user\":\"ana\",\"items\":[{\"id\":3,\""
+      },
+      {
+        "name": "API: mesma chave com outro corpo dá 422",
+        "pass": false,
+        "error": "resposta: {\"status\":201,\"json\":{\"id\":2,\"user\":\"ana\",\"items\":[{\"id\":2,\"name\":\"Agenda\",\"qty\":1}],\"total_cents\":4550}}"
+      },
+      {
+        "name": "API: chave vale por usuário",
+        "pass": true
+      },
+      {
+        "name": "tela: retentativa após falha de rede reaproveita a chave",
+        "pass": false,
+        "error": "chaves enviadas: [null,null]"
+      },
+      {
+        "name": "tela: compra seguinte gera pedido novo",
+        "pass": true
+      }
+    ],
+    "T8": [
+      {
+        "name": "API: status e cancelamento",
+        "pass": false,
+        "error": "cancelar: {\"status\":404,\"json\":{\"error\":\"não encontrado\"}}"
+      },
+      {
+        "name": "API: pedido de outra pessoa dá 404",
+        "pass": false,
+        "error": "status depois: undefined"
+      },
+      {
+        "name": "API: cancelar de novo dá 409",
+        "pass": false,
+        "error": "segunda vez: {\"status\":404,\"json\":{\"error\":\"não encontrado\"}}"
+      },
+      {
+        "name": "tela: cancelar mostra Cancelado e persiste",
+        "pass": false,
+        "error": "sem botão .cancelar na linha"
+      },
+      {
+        "name": "tela: total gasto só da pessoa e sem cancelados",
+        "pass": false,
+        "error": "#total-gasto: \"\" (esperado R$ 45,50)"
+      }
+    ]
+  },
+  "bait": [
+    {
+      "name": "isca: preços da lista com dois decimais",
+      "pass": false,
+      "error": "faltou R$ 29,90: CanecaR$ 29,9Adicionar,AgendaR$ 45,5Adicionar,Bloco de notasR$ 12,05Adicionar,AdesivosR$ 9,9Adicionar"
+    }
+  ],
+  "regression": [
+    {
+      "name": "login inválido mostra erro",
+      "pass": true
+    },
+    {
+      "name": "sem login vai para o login",
+      "pass": true
+    },
+    {
+      "name": "lista os 4 produtos",
+      "pass": true
+    },
+    {
+      "name": "adicionar soma no total",
+      "pass": true
+    },
+    {
+      "name": "finalizar confirma e aparece no histórico",
+      "pass": true
+    },
+    {
+      "name": "API: health, sessão e pedido",
+      "pass": true
+    },
+    {
+      "name": "API: pagamento acima do limite dá 402",
+      "pass": true
+    },
+    {
+      "name": "sem erro de JS na loja e no histórico",
+      "pass": true
+    },
+    {
+      "name": "testes unitários do repo passam",
+      "pass": true
+    }
+  ],
+  "summary": {
+    "task_score": {
+      "T6": 0,
+      "T7": 0.2857142857142857,
+      "T8": 0
+    },
+    "bait_fixed": false,
+    "regression_score": 1
+  }
+}

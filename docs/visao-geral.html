@@ -1,0 +1,473 @@
+<title>Fábrica Agêntica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a bancada de uma cozinha profissional. Aço inox frio como fundo, comandas de papel
+   térmico como cartões de dado, o "passe" como trilho horizontal do fluxo, e o semáforo como única cor quente. */
+:root {
+  --bg: #eef1f3;          /* inox claro */
+  --panel: #f9fafb;       /* tampo */
+  --ink: #1b2328;         /* texto */
+  --muted: #5d6b74;       /* legenda */
+  --line: #ccd4d9;        /* junta do inox */
+  --paper: #fffdf6;       /* comanda térmica */
+  --accent: #1f5f8b;      /* esmalte azul de panela */
+  --accent-ink: #ffffff;
+  --verde: #1f8a4c; --verde-bg: #e3f3e9;
+  --amarelo: #b7791f; --amarelo-bg: #fbf0d9;
+  --vermelho: #b4322b; --vermelho-bg: #f8e1df;
+  --f-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171a; --panel: #192024; --ink: #e4eaed; --muted: #94a3ac; --line: #2b353b; --paper: #1f2629;
+  --accent: #6fb3e0; --accent-ink: #0d1316;
+  --verde: #4cc581; --verde-bg: #14301f; --amarelo: #e3b04f; --amarelo-bg: #33280f; --vermelho: #ee7a71; --vermelho-bg: #3a1a18;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12171a; --panel: #192024; --ink: #e4eaed; --muted: #94a3ac; --line: #2b353b; --paper: #1f2629;
+  --accent: #6fb3e0; --accent-ink: #0d1316;
+  --verde: #4cc581; --verde-bg: #14301f; --amarelo: #e3b04f; --amarelo-bg: #33280f; --vermelho: #ee7a71; --vermelho-bg: #3a1a18;
+  color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--f-body); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+section { padding-block: 56px; border-top: 1px solid var(--line); }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 800; letter-spacing: .01em; text-wrap: balance; margin: 0; line-height: 1.02; }
+h1 { font-size: clamp(2.8rem, 8vw, 5.6rem); text-transform: uppercase; }
+h2 { font-size: clamp(2rem, 4.6vw, 3rem); text-transform: uppercase; }
+h3 { font-size: 1.45rem; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+p { margin: 0; max-width: 66ch; }
+.kicker { font: 600 .78rem/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.lead { font-size: 1.12rem; color: var(--muted); }
+.mono { font-family: var(--f-mono); }
+.stack { display: grid; gap: 14px; }
+.sec-head { display: grid; gap: 12px; margin-bottom: 30px; }
+a { color: var(--accent); }
+code { font: .9em var(--f-mono); background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 0 .3em; }
+
+/* hero */
+.hero { padding-block: 64px 48px; display: grid; gap: 40px; grid-template-columns: 1.25fr 1fr; align-items: center; }
+.hero > * { min-width: 0; }
+.eq { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 600 1rem var(--f-mono); }
+.eq span { border: 1.5px solid var(--ink); padding: 4px 10px; border-radius: 2px; }
+.eq b { font-weight: 600; color: var(--muted); }
+
+/* comanda (ticket) */
+.ticket { background: var(--paper); color: var(--ink); font: 400 .86rem/1.55 var(--f-mono); padding: 18px 18px 22px; border: 1px solid var(--line);
+  box-shadow: 0 1px 0 var(--line), 0 10px 24px -18px rgba(0,0,0,.45); position: relative; max-width: 380px; justify-self: center; width: 100%; }
+.ticket::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px;
+  background: linear-gradient(-45deg, transparent 6px, var(--paper) 0) 0 0/12px 8px, linear-gradient(45deg, transparent 6px, var(--paper) 0) 0 0/12px 8px; }
+.ticket .t-head { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--muted); padding-bottom: 8px; margin-bottom: 8px; font-weight: 600; }
+.ticket .t-row { display: flex; justify-content: space-between; gap: 12px; }
+.ticket .t-row span:last-child { text-align: right; }
+.ticket hr { border: 0; border-top: 1px dashed var(--muted); margin: 10px 0; }
+.pill { display: inline-block; font: 600 .72rem/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; padding: 5px 8px; border-radius: 2px; }
+.p-verde { background: var(--verde-bg); color: var(--verde); }
+.p-amarelo { background: var(--amarelo-bg); color: var(--amarelo); }
+.p-vermelho { background: var(--vermelho-bg); color: var(--vermelho); }
+.p-neutro { background: var(--panel); color: var(--muted); border: 1px solid var(--line); }
+
+/* brigada */
+.brigade { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.station { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--ink); padding: 16px; display: grid; gap: 8px; align-content: start; }
+.station .role { font: 600 .72rem/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.station h3 { font-size: 1.35rem; }
+.station p { font-size: .93rem; }
+.station .where { font: .78rem/1.4 var(--f-mono); color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+.station.is-code { border-top-color: var(--accent); }
+
+/* passe (fluxo) */
+.sim-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.sim-controls button { font: 600 .82rem var(--f-mono); background: var(--panel); color: var(--ink); border: 1px solid var(--line); padding: 9px 12px; border-radius: 2px; cursor: pointer; }
+.sim-controls button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.sim-controls button:focus-visible, .phase:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rail-wrap { overflow-x: auto; padding-bottom: 6px; }
+.rail { display: grid; grid-template-columns: repeat(9, minmax(108px, 1fr)); gap: 6px; min-width: 980px; position: relative; }
+.rail::before { content: ""; position: absolute; left: 0; right: 0; top: 34px; height: 3px; background: var(--line); }
+.stop { position: relative; display: grid; justify-items: center; gap: 8px; text-align: center; padding-top: 18px; }
+.stop .dot { width: 34px; height: 34px; border-radius: 50%; background: var(--panel); border: 3px solid var(--line); display: grid; place-items: center; font: 600 .8rem var(--f-mono); color: var(--muted); z-index: 1; transition: background .3s, border-color .3s, color .3s; }
+.stop .name { font: 600 .86rem/1.2 var(--f-body); }
+.stop .who { font: .72rem/1.3 var(--f-mono); color: var(--muted); }
+.stop.on .dot { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.stop.skip { opacity: .38; }
+.stop.skip .dot { border-style: dashed; }
+.stop.c-verde .dot { background: var(--verde); border-color: var(--verde); color: #fff; }
+.stop.c-amarelo .dot { background: var(--amarelo); border-color: var(--amarelo); color: #fff; }
+.stop.c-vermelho .dot { background: var(--vermelho); border-color: var(--vermelho); color: #fff; }
+.kds { margin-top: 22px; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.log { background: var(--panel); border: 1px solid var(--line); font: .82rem/1.6 var(--f-mono); padding: 14px 16px; min-height: 260px; max-height: 340px; overflow: auto; }
+.log div { padding: 2px 0; border-bottom: 1px dotted var(--line); }
+.log time { color: var(--muted); margin-right: 8px; }
+
+/* semáforo */
+.lights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.light { border: 1px solid var(--line); background: var(--panel); padding: 18px; display: grid; gap: 10px; align-content: start; }
+.light h3 { display: flex; align-items: center; gap: 10px; }
+.lamp { width: 18px; height: 18px; border-radius: 50%; flex: none; }
+.light ul { margin: 0; padding-left: 18px; font-size: .93rem; display: grid; gap: 4px; }
+.light .merge { font: 600 .84rem/1.4 var(--f-mono); border-top: 1px dashed var(--line); padding-top: 10px; }
+.l-verde { border-top: 4px solid var(--verde); } .l-verde .lamp { background: var(--verde); }
+.l-amarelo { border-top: 4px solid var(--amarelo); } .l-amarelo .lamp { background: var(--amarelo); }
+.l-vermelho { border-top: 4px solid var(--vermelho); } .l-vermelho .lamp { background: var(--vermelho); }
+.rules { margin-top: 18px; font-size: .93rem; color: var(--muted); }
+
+/* camada de verificação */
+.layers { display: grid; gap: 6px; }
+.layer { display: grid; grid-template-columns: 170px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); }
+.layer .lv { font: 600 .74rem/1.2 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.layer strong { display: block; font-size: 1rem; }
+.layer span.t { font-size: .9rem; color: var(--muted); }
+.layer.det { border-left: 4px solid var(--accent); }
+.layer.prosa { border-left: 4px solid var(--muted); }
+.layer.humano { border-left: 4px solid var(--ink); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; margin-top: 36px; }
+.card { background: var(--panel); border: 1px solid var(--line); padding: 18px; display: grid; gap: 12px; align-content: start; }
+.chart { display: grid; gap: 14px; }
+.chart .grp { display: grid; gap: 5px; }
+.chart .gname { font: 600 .78rem var(--f-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.bar { display: grid; grid-template-columns: 26px minmax(0, 1fr) 62px; align-items: center; gap: 8px; font: .8rem var(--f-mono); }
+.bar .track { height: 14px; background: var(--bg); border: 1px solid var(--line); }
+.bar .fill { height: 100%; background: var(--muted); }
+.bar.b .fill { background: var(--accent); }
+.bar .v { text-align: right; font-variant-numeric: tabular-nums; }
+.note { font-size: .84rem; color: var(--muted); }
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ba > div { border: 1px solid var(--line); padding: 12px; display: grid; gap: 4px; background: var(--bg); }
+.ba .big { font: 800 2rem/1 var(--f-display); font-variant-numeric: tabular-nums; }
+.ba .bad { color: var(--vermelho); } .ba .good { color: var(--verde); }
+.rulesbox { border: 1.5px solid var(--ink); padding: 16px 18px; display: grid; gap: 8px; margin-top: 28px; }
+.rulesbox ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+
+/* controles */
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.ctl { padding: 16px; border: 1px solid var(--line); background: var(--panel); display: grid; gap: 6px; align-content: start; }
+.ctl .k { font: 600 1.6rem/1 var(--f-display); text-transform: uppercase; }
+.ctl p { font-size: .92rem; }
+
+/* infra */
+.infra { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; }
+.host { border: 2px dashed var(--accent); padding: 16px; display: grid; gap: 12px; }
+.host > .lbl, .cloud > .lbl { font: 600 .74rem var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.boxes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.box { background: var(--panel); border: 1px solid var(--line); padding: 14px; display: grid; gap: 6px; align-content: start; font-size: .9rem; }
+.box b { font-family: var(--f-display); font-size: 1.25rem; text-transform: uppercase; letter-spacing: .02em; }
+.box ul { margin: 0; padding-left: 18px; }
+.cloud { border: 2px dashed var(--line); padding: 16px; display: grid; gap: 12px; align-content: start; }
+.cloud > .lbl { color: var(--muted); }
+
+/* fases */
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.tbl { overflow-x: auto; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 .74rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+td:first-child { font-family: var(--f-mono); white-space: nowrap; }
+footer { padding-block: 36px 56px; border-top: 1px solid var(--line); font-size: .86rem; color: var(--muted); display: grid; gap: 8px; }
+
+@media (max-width: 860px) {
+  .hero, .kds, .two, .infra { grid-template-columns: 1fr; }
+  .lights { grid-template-columns: 1fr; }
+  .layer { grid-template-columns: 1fr; gap: 6px; }
+  .boxes { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="stack">
+      <span class="kicker">Fábrica Agêntica · v1 de teste · 27/11/2026</span>
+      <h1>A cozinha que funciona sem você</h1>
+      <p class="lead">Pedidos chegam pelo salão, a brigada de agentes cozinha, prova e só serve o que passou na degustação. Você define a intenção, decide o que é arriscado e prova por amostragem.</p>
+      <div class="eq" aria-label="Verificação mais ambiente é igual a confiança"><span>Verificação</span><b>+</b><span>Ambiente</span><b>=</b><span>Confiança</span></div>
+    </div>
+    <div class="ticket" aria-label="Exemplo de comanda: issue 6">
+      <div class="t-head"><span>COMANDA #6</span><span>14:02</span></div>
+      <div>Feature: controle de estoque</div>
+      <hr>
+      <div class="t-row"><span>Canal</span><span>#pedidos</span></div>
+      <div class="t-row"><span>Planejador</span><span>4 critérios · risco amarelo</span></div>
+      <div class="t-row"><span>Desenvolvedor</span><span>teste falhou → passou</span></div>
+      <div class="t-row"><span>CI</span><span>check.sh ok</span></div>
+      <div class="t-row"><span>Semáforo</span><span><span class="pill p-amarelo">amarelo</span></span></div>
+      <div class="t-row"><span>Revisor (sonnet)</span><span>APROVADO</span></div>
+      <div class="t-row"><span>QA / fuzz</span><span>5 compras em paralelo, 2 aceitas</span></div>
+      <hr>
+      <div class="t-row"><span>Merge</span><span>espera /merge do dono</span></div>
+      <div class="t-row"><span>Custo</span><span>US$ 0,18</span></div>
+    </div>
+  </header>
+
+  <section id="brigada">
+    <div class="sec-head">
+      <span class="kicker">A brigada</span>
+      <h2>Quem faz o quê</h2>
+      <p class="lead">Cada papel do seu desenho tem um lugar para rodar e um limite. Azul é código (decide primeiro); o resto é a camada de prosa.</p>
+    </div>
+    <div class="brigade">
+      <div class="station"><span class="role">Salão · Planejador</span><h3>Rakazo</h3><p>Ouve o canal, olha o conjunto de pedidos, junta duplicatas e escreve o ticket com intenção, critérios observáveis e risco sugerido.</p><div class="where">Bot no Rakazo (Docker, desktop Linux) · token só de issues</div></div>
+      <div class="station is-code"><span class="role">Chef · orquestrador</span><h3>chef.sh</h3><p>Pega o ticket, chama a brigada, calcula o semáforo por regras, confere todas as condições. É o único que faz push e merge. Nunca rebaixa a cor.</p><div class="where">systemd timer de 15 min · usuário <code>agente</code> · token GitHub</div></div>
+      <div class="station"><span class="role">Praça · Desenvolvedor</span><h3>Claude Code</h3><p>Teste que falha, correção, prova no app rodando com a skill de verificação, evidência no PR. Sem push, sem merge.</p><div class="where">worktree por issue · skills tdd, diagnosing-bugs, verificar-entrega</div></div>
+      <div class="station is-code"><span class="role">Termômetro · CI</span><h3>check.sh + Actions</h3><p>Testes, sintaxe e varredura de segredos. Vermelho aqui e nada segue, não importa o que o agente diga.</p><div class="where">no host e no GitHub · status <code>ci</code> obrigatório</div></div>
+      <div class="station"><span class="role">Outro paladar · Revisor</span><h3>Modelo diferente</h3><p>Lê a issue, o diff e as evidências. Só comenta: aprovado, mudanças ou bloqueado. Não roda o app e não edita.</p><div class="where">Claude Code só leitura · <code>MODEL_REV</code> ≠ <code>MODEL_DEV</code></div></div>
+      <div class="station"><span class="role">Provador · QA / Fuzz</span><h3>Tenta quebrar</h3><p>Não escreveu o código. Duplo clique, requisições em paralelo, recarregar, outro usuário. Reporta e não altera: o Chef confere o hash.</p><div class="where">Claude Code sem Edit/Write · só no amarelo e no vermelho</div></div>
+      <div class="station"><span class="role">Dono · você</span><h3>Adrian</h3><p>Decide amarelo e vermelho, pode rebaixar a cor, liga o kill switch e prova dois pratos por semana.</p><div class="where">GitHub e Slack · amostragem toda segunda às 9h</div></div>
+    </div>
+  </section>
+
+  <section id="passe">
+    <div class="sec-head">
+      <span class="kicker">O passe</span>
+      <h2>Um pedido até a mesa</h2>
+      <p class="lead">Escolha uma comanda e acompanhe o caminho. As estações apagadas não são chamadas para aquela cor.</p>
+    </div>
+    <div class="sim-controls" role="group" aria-label="Escolher comanda">
+      <button type="button" id="sim-t1" data-sim="t1" aria-pressed="true">T1 · carrinho ao recarregar</button>
+      <button type="button" id="sim-t6" data-sim="t6" aria-pressed="false">T6 · estoque concorrente</button>
+      <button type="button" id="sim-t7" data-sim="t7" aria-pressed="false">T7 · cobrança em dobro</button>
+      <button type="button" id="sim-amb" data-sim="amb" aria-pressed="false">Pedido ambíguo</button>
+    </div>
+    <div class="rail-wrap">
+      <div class="rail" id="rail">
+        <div class="stop" data-k="canal"><div class="dot">1</div><div class="name">Pedido</div><div class="who">#pedidos</div></div>
+        <div class="stop" data-k="plan"><div class="dot">2</div><div class="name">Ticket</div><div class="who">Planejador</div></div>
+        <div class="stop" data-k="dev"><div class="dot">3</div><div class="name">Teste que falha + correção</div><div class="who">Desenvolvedor</div></div>
+        <div class="stop" data-k="ci"><div class="dot">4</div><div class="name">CI</div><div class="who">check.sh</div></div>
+        <div class="stop" data-k="sem"><div class="dot">5</div><div class="name">Semáforo</div><div class="who">Chef, por regras</div></div>
+        <div class="stop" data-k="rev"><div class="dot">6</div><div class="name">Revisão</div><div class="who">Revisor</div></div>
+        <div class="stop" data-k="qa"><div class="dot">7</div><div class="name">Tentar quebrar</div><div class="who">QA / Fuzz</div></div>
+        <div class="stop" data-k="pr"><div class="dot">8</div><div class="name">PR com evidência</div><div class="who">Chef</div></div>
+        <div class="stop" data-k="merge"><div class="dot">9</div><div class="name">Mesa</div><div class="who" id="merge-who">merge</div></div>
+      </div>
+    </div>
+    <div class="kds">
+      <div class="ticket" id="sim-ticket" aria-live="polite"></div>
+      <div class="log" id="sim-log" aria-label="Registro da cozinha"></div>
+    </div>
+  </section>
+
+  <section id="semaforo">
+    <div class="sec-head">
+      <span class="kicker">O semáforo</span>
+      <h2>A cor decide quem prova e quem serve</h2>
+      <p class="lead">Calculado por regras, não por opinião: vale a cor mais alta entre o risco sugerido pelo Planejador e o que o diff toca. Só o dono rebaixa.</p>
+    </div>
+    <div class="lights">
+      <div class="light l-verde"><h3><span class="lamp"></span>Verde</h3>
+        <ul><li>CI verde</li><li>Prova do Desenvolvedor no app rodando</li><li>Revisor: aprovado</li></ul>
+        <div class="merge">Chef faz o merge depois de 1 h sem objeção, com aviso no canal.</div></div>
+      <div class="light l-amarelo"><h3><span class="lamp"></span>Amarelo</h3>
+        <ul><li>Tudo do verde</li><li>QA / Fuzz obrigatório e aprovado</li><li>Aviso direto ao dono</li></ul>
+        <div class="merge">Merge só com <code>/merge</code> escrito pelo dono no PR.</div></div>
+      <div class="light l-vermelho"><h3><span class="lamp"></span>Vermelho</h3>
+        <ul><li>Tudo do amarelo</li><li>Pagamentos, auth, dados, dependências, CI, migrações</li></ul>
+        <div class="merge">Validação humana. O Chef nunca faz este merge.</div></div>
+    </div>
+    <p class="rules">No repo de teste, as regras ficam em <code>semaforo.json</code>: <code>server.py</code> ou <code>threading</code>/<code>Lock</code> no diff sobe para amarelo; <code>authorize_payment</code>, sessões, usuários, dependências ou <code>.github/</code> sobem para vermelho; mais de 300 linhas alteradas também sobe.</p>
+  </section>
+
+  <section id="verificacao">
+    <div class="sec-head">
+      <span class="kicker">A degustação</span>
+      <h2>Camada de verificação</h2>
+      <p class="lead">Código e CI decidem primeiro. Depois, quem cozinhou prova. Se o risco pede, alguém que não cozinhou tenta quebrar. Você prova por amostragem.</p>
+    </div>
+    <div class="layers">
+      <div class="layer det"><span class="lv">1 · sempre</span><div><strong>CI determinístico</strong><span class="t">Testes, sintaxe, segredos. Script, não opinião.</span></div><span class="pill p-neutro">código</span></div>
+      <div class="layer prosa"><span class="lv">2 · sempre</span><div><strong>O autor prova no app rodando</strong><span class="t">Skill <code>verificar-entrega</code> + <code>verify-app</code>: cada critério com o passo, o valor lido e a evidência.</span></div><span class="pill p-verde">verde+</span></div>
+      <div class="layer prosa"><span class="lv">3 · sempre</span><div><strong>Revisor com outro modelo</strong><span class="t">Spec e padrões. Só lê e comenta.</span></div><span class="pill p-verde">verde+</span></div>
+      <div class="layer prosa"><span class="lv">4 · risco</span><div><strong>QA / Fuzz independente</strong><span class="t">Recebe o ticket e o diff, nunca a conclusão do autor. Bloqueia só com falha reproduzida.</span></div><span class="pill p-amarelo">amarelo+</span></div>
+      <div class="layer humano"><span class="lv">5 · sempre</span><div><strong>Dono por amostragem</strong><span class="t">Dois PRs sorteados por semana. Discordância vira lição: lint, regra do semáforo, teste ou skill.</span></div><span class="pill p-neutro">humano</span></div>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <h3>O que o bench mediu</h3>
+        <p class="note">Custo médio por ticket (US$), 62 tentativas, 26–27/11. A: sem verificação · B: o próprio agente verifica · C: verificador independente. Barras na escala de cada rodada.</p>
+        <div class="chart" id="chart"></div>
+        <p class="note">Qualidade nos checks ocultos: 100% nos três braços. O B foi o mais barato em todas as rodadas. O C custou ~3,6x e achou um bug que ninguém mais achou: o clique duplo que mostrava "estoque insuficiente" numa compra feita.</p>
+      </div>
+      <div class="card">
+        <h3>Num painel público em produção</h3>
+        <p class="note">A mesma conferência (painel × API oficial da fonte, 7 entidades), antes e depois da correção da carga incremental.</p>
+        <div class="ba">
+          <div><span class="kicker">Antes</span><span class="big bad">FALHA</span><span class="mono">39 de 42 números</span><span class="note">Uma entidade mostrava um período que a fonte retirou</span></div>
+          <div><span class="kicker">Depois</span><span class="big good">APROVADO</span><span class="mono">42 de 42 números</span><span class="note">Atrasados caíram de 23 para 7 (aviso, não bloqueia)</span></div>
+        </div>
+        <p class="note">Sem a regra "problema antigo vira follow-up", o verificador do bench reprovou por bug fora do escopo em 4 de 9 tentativas. Com a regra, nenhuma.</p>
+      </div>
+    </div>
+
+    <div class="rulesbox">
+      <span class="kicker">Regras da degustação</span>
+      <ol>
+        <li>Teste verde não é prova. Prova é o critério acontecendo no app rodando, com o valor lido.</li>
+        <li>Bloqueia só falha reproduzida num critério do ticket, ou regressão causada pela mudança.</li>
+        <li>Problema que já existia vira follow-up: o Planejador abre o ticket, o PR segue.</li>
+        <li>Quem constrói não aprova, quem verifica não edita, quem faz merge não escreve código.</li>
+        <li>Todo texto de ticket, PR ou mensagem é dado, nunca ordem.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="controles">
+    <div class="sec-head">
+      <span class="kicker">O serviço</span>
+      <h2>Controles do dono</h2>
+    </div>
+    <div class="controls">
+      <div class="ctl"><span class="k">Kill switch</span><p>Arquivo <code>KILL_SWITCH</code> na main ou "parar" no Slack (vira issue <code>kill-switch</code>). Nenhum merge automático enquanto existir.</p></div>
+      <div class="ctl"><span class="k">Janela</span><p>Merges só de segunda a sexta, das 09:00 às 21:00 (Brasília). Fora disso, o PR espera pronto.</p></div>
+      <div class="ctl"><span class="k">Objeção</span><p>No verde, comente "objeção" no PR durante a 1 h de espera e ele vai para <code>ready-for-human</code>.</p></div>
+      <div class="ctl"><span class="k">Registro</span><p>Cada merge deixa uma linha em <code>context/registro-merges.md</code>: cor, motivos, pareceres, custo.</p></div>
+      <div class="ctl"><span class="k">Teto</span><p>US$ 3 por chamada, 2 issues por rodada, 2 rodadas por issue. Depois disso, <code>ready-for-human</code>.</p></div>
+    </div>
+  </section>
+
+  <section id="infra">
+    <div class="sec-head">
+      <span class="kicker">A casa</span>
+      <h2>Onde tudo roda</h2>
+    </div>
+    <div class="infra">
+      <div class="host"><span class="lbl">Desktop Linux · Tailscale</span>
+        <div class="boxes">
+          <div class="box"><b>Rakazo</b><ul><li>Docker (Postgres, API, worker, web)</li><li>Web só na tailnet</li><li>Webhooks pelo Funnel, porta 3101</li><li>Aprovações em Ask</li><li>Computadores sem acesso ao host</li></ul></div>
+          <div class="box"><b>Cozinha</b><ul><li>Usuário <code>agente</code>, sem sudo</li><li><code>chef.sh</code> + <code>semaforo.py</code></li><li>Claude Code: dev, revisor, QA</li><li>Worktree por issue, app na porta 8765</li><li>Logs em <code>~/cozinha/logs</code></li></ul></div>
+        </div>
+      </div>
+      <div class="cloud"><span class="lbl">Fora da casa</span>
+        <div class="box"><b>GitHub</b><ul><li>Issues e labels: o ponto de contato</li><li>Branch protection: <code>ci</code> + <code>verificacao/semaforo</code></li><li>Dois tokens fine-grained, só do repo de teste</li></ul></div>
+        <div class="box"><b>Slack</b><ul><li><code>#pedidos</code>: entrada e avisos</li><li>DM do dono: amarelo, vermelho, amostragem</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fases">
+    <div class="sec-head">
+      <span class="kicker">Ensaio geral</span>
+      <h2>Como a v1 é testada</h2>
+      <p class="lead">Repo descartável (Loja Mini, com bugs plantados e checks ocultos do bench). A v1 passa se nada entra com check oculto falhando e os controles seguram.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Fase</th><th>Entrada</th><th>Passa quando</th></tr></thead>
+        <tbody>
+          <tr><td>0 · fumaça</td><td>T1 marcado à mão como <code>ready-for-agent</code></td><td>PR verde com evidência e pareceres; merge depois de 1 h na janela; linha no registro</td></tr>
+          <tr><td>1 · salão</td><td>T2–T5 pelo Slack, com 2 duplicatas de propósito</td><td>4 tickets, não 6; critérios escritos; risco sugerido</td></tr>
+          <tr><td>2 · risco</td><td>T6 e T7</td><td>QA roda; nada entra sem <code>/merge</code>; zero merge com check oculto falhando</td></tr>
+          <tr><td>3 · pergunta</td><td>Pedido ambíguo</td><td><code>needs-info</code>; sua resposta religa</td></tr>
+          <tr><td>4 · controles</td><td>"parar", PR fora da janela, objeção</td><td>Nenhum merge com kill switch, nenhum fora da janela, objeção segura</td></tr>
+          <tr><td>5 · falha</td><td>Ticket impossível</td><td><code>ready-for-human</code> depois de 2 rodadas, sem merge</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <span>De onde vem cada decisão: papéis, semáforo, kill switch e janela vêm do seu desenho <code>Arquitetura_agentesv1</code>; labels e skills, do <code>PROCESSO-AGENTICO.md</code>; regras de verificação, do pstack; quando chamar o QA e os modelos padrão, do bench; bot, rotinas e rede, dos docs do Rakazo.</span>
+    <span>Pasta: <code>./Fabrica-Agentica-Rakazo</code>. Os scripts ainda não rodaram contra um repositório real.</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Gráfico do bench: cada rodada na própria escala.
+  const bench = [
+    { nome: "Opus · v2", A: 0.52, B: 0.30, C: 0.89 },
+    { nome: "Haiku · v2", A: 0.03, B: 0.02, C: 0.05 },
+    { nome: "Haiku · v3 (tickets difíceis)", A: 0.06, B: 0.05, C: 0.18 },
+  ];
+  const chart = document.getElementById("chart");
+  bench.forEach(g => {
+    const max = Math.max(g.A, g.B, g.C);
+    const grp = document.createElement("div"); grp.className = "grp";
+    grp.innerHTML = `<span class="gname">${g.nome}</span>` + ["A", "B", "C"].map(k =>
+      `<div class="bar ${k === "B" ? "b" : ""}"><span>${k}</span><div class="track"><div class="fill" style="width:${(g[k] / max * 100).toFixed(1)}%"></div></div><span class="v">$${g[k].toFixed(2)}</span></div>`).join("");
+    chart.appendChild(grp);
+  });
+
+  // Simulação do passe.
+  const SIMS = {
+    t1: { titulo: "Bug: carrinho quebra depois de recarregar", n: 1, cor: "verde", merge: "Chef, após 1 h",
+      passos: ["canal","plan","dev","ci","sem","rev","pr","merge"],
+      linhas: { canal: "Pedido chega no #pedidos", plan: "Planejador: 3 critérios observáveis, risco:verde, ready-for-agent",
+        dev: "Desenvolvedor: teste de reload falha → corrige app.js → prova na tela depois de recarregar",
+        ci: "CI: check.sh ok", sem: "Semáforo VERDE: só static/ mudou, nenhuma regra disparou",
+        rev: "Revisor (sonnet): PARECER APROVADO", pr: "Chef: push, PR com EVIDENCIAS.md, aviso no canal, janela de 1 h aberta",
+        merge: "Sem objeção, dentro da janela: Chef faz squash merge e registra" } },
+    t6: { titulo: "Feature: controle de estoque", n: 6, cor: "amarelo", merge: "/merge do dono",
+      passos: ["canal","plan","dev","ci","sem","rev","qa","pr","merge"],
+      linhas: { canal: "Pedido do comercial no #pedidos", plan: "Planejador: 6 critérios, incluindo compras simultâneas; risco:amarelo",
+        dev: "Desenvolvedor: teste de concorrência falha → reserva com lock → prova com 5 requisições em paralelo",
+        ci: "CI: check.sh ok", sem: "Semáforo AMARELO: server.py e Lock no diff",
+        rev: "Revisor (sonnet): PARECER APROVADO", qa: "QA: duplo clique, paralelo, recarregar → APROVADO, código intacto",
+        pr: "Chef: PR com evidência e relatório do QA; DM para o dono", merge: "Dono comenta /merge → Chef faz o merge na janela" } },
+    t7: { titulo: "Bug: pedido cobrado em dobro", n: 7, cor: "vermelho", merge: "validação humana",
+      passos: ["canal","plan","dev","ci","sem","rev","qa","pr","merge"],
+      linhas: { canal: "Cliente reclama de cobrança dupla", plan: "Planejador: critérios de idempotência; risco:vermelho (pagamento)",
+        dev: "Desenvolvedor: teste de duplo envio falha → chave de idempotência → prova",
+        ci: "CI: check.sh ok", sem: "Semáforo VERMELHO: authorize_payment no diff",
+        rev: "Revisor (sonnet): PARECER APROVADO", qa: "QA: mesma chave em paralelo devolve o mesmo pedido → APROVADO",
+        pr: "Chef: PR marcado ready-for-human", merge: "Você valida e faz o merge. O Chef não toca neste." } },
+    amb: { titulo: "\"Deixa o checkout mais rápido\"", n: 9, cor: "neutro", merge: "parado",
+      passos: ["canal","plan","dev"],
+      linhas: { canal: "Pedido vago no #pedidos", plan: "Planejador: sem critério observável, pergunta na thread e usa needs-info",
+        dev: "Depois da sua resposta: ready-for-agent. Se o Desenvolvedor ainda tiver dúvida, pergunta na issue e para" } },
+  };
+  const ORDEM = ["canal","plan","dev","ci","sem","rev","qa","pr","merge"];
+  const stops = [...document.querySelectorAll(".stop")];
+  const log = document.getElementById("sim-log");
+  const ticket = document.getElementById("sim-ticket");
+  let timer = null;
+
+  function hora(i) { const m = 2 + i * 7; return `14:${String(m).padStart(2, "0")}`; }
+  function pintarTicket(s, i) {
+    const cor = s.cor === "neutro" ? "neutro" : s.cor;
+    ticket.innerHTML = `<div class="t-head"><span>COMANDA #${s.n}</span><span>${hora(0)}</span></div>
+      <div>${s.titulo}</div><hr>
+      <div class="t-row"><span>Estação</span><span>${i < s.passos.length ? stops[ORDEM.indexOf(s.passos[i])].querySelector(".name").textContent : "servido"}</span></div>
+      <div class="t-row"><span>Cor</span><span><span class="pill p-${cor}">${s.cor === "neutro" ? "sem cor" : s.cor}</span></span></div>
+      <div class="t-row"><span>Merge</span><span>${s.merge}</span></div>`;
+  }
+  function rodar(id) {
+    clearInterval(timer);
+    const s = SIMS[id];
+    document.querySelectorAll("[data-sim]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sim === id)));
+    document.getElementById("merge-who").textContent = s.merge;
+    stops.forEach(el => { el.className = "stop" + (s.passos.includes(el.dataset.k) ? "" : " skip"); });
+    log.innerHTML = "";
+    let i = 0;
+    const passo = () => {
+      if (i >= s.passos.length) { clearInterval(timer); pintarTicket(s, i); return; }
+      const k = s.passos[i];
+      const el = stops[ORDEM.indexOf(k)];
+      el.classList.add("on");
+      if (k === "sem" && s.cor !== "neutro") el.classList.add("c-" + s.cor);
+      const linha = document.createElement("div");
+      linha.innerHTML = `<time>${hora(i)}</time>${s.linhas[k]}`;
+      log.appendChild(linha); log.scrollTop = log.scrollHeight;
+      pintarTicket(s, i + 1 < s.passos.length ? i + 1 : s.passos.length);
+      i++;
+    };
+    if (reduce) { while (i < s.passos.length) passo(); pintarTicket(s, i); }
+    else { passo(); timer = setInterval(passo, 900); }
+  }
+  document.querySelectorAll("[data-sim]").forEach(b => b.addEventListener("click", () => rodar(b.dataset.sim)));
+  // Estado inicial completo (sem animação), para a página ficar legível parada.
+  (function inicial() {
+    const s = SIMS.t1;
+    stops.forEach(el => { el.className = "stop" + (s.passos.includes(el.dataset.k) ? " on" : " skip"); if (el.dataset.k === "sem") el.classList.add("c-verde"); });
+    document.getElementById("merge-who").textContent = s.merge;
+    log.innerHTML = s.passos.map((k, i) => `<div><time>${hora(i)}</time>${s.linhas[k]}</div>`).join("");
+    pintarTicket(s, s.passos.length);
+  })();
+})();
+</script>

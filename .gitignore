@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+*.pyc
+.env
+*.env
+repo-teste/verify/evidence/
+repo-teste/verify/.app.log
+repo-teste/verify/.app.pid

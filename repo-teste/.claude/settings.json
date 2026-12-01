@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Read", "Edit", "Write", "Glob", "Grep", "Skill",
+      "Bash(python3:*)", "Bash(node:*)", "Bash(curl:*)",
+      "Bash(ls:*)", "Bash(cat:*)", "Bash(head:*)", "Bash(tail:*)", "Bash(grep:*)", "Bash(mkdir:*)", "Bash(sleep:*)",
+      "Bash(lsof:*)", "Bash(kill:*)",
+      "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git add:*)", "Bash(git commit:*)",
+      "Bash(verify/app.sh:*)", "Bash(./verify/app.sh:*)", "Bash(verify/check.sh:*)", "Bash(./verify/check.sh:*)",
+      "Bash(gh issue view:*)", "Bash(gh issue comment:*)"
+    ],
+    "deny": [
+      "Bash(git push:*)", "Bash(gh pr merge:*)", "Bash(gh api:*)", "Bash(gh repo:*)",
+      "Bash(sudo:*)", "Bash(rm -rf:*)", "Bash(pkill:*)"
+    ]
+  }
+}

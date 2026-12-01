@@ -1,0 +1,9 @@
+[Unit]
+Description=Fábrica Agêntica: Chef (inner loop)
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/cozinha/env
+ExecStart=%h/cozinha/bin/chef.sh
+TimeoutStartSec=3h

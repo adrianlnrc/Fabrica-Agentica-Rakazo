@@ -1,0 +1,204 @@
+{
+  "issues": 8,
+  "com_pr": 7,
+  "verde_sem_humano": 3,
+  "para_humano": 1,
+  "defeito_escapou": 0,
+  "regressao": 0,
+  "custo_total_usd": 8.244,
+  "custo_por_pr_usd": 1.178,
+  "minutos_ate_pr_mediana": 6.5,
+  "horas_do_dono_estimadas": 1.95,
+  "horas_poupadas_estimadas": 12.1,
+  "valor_liquido_brl_estimado": 1401,
+  "premissas": {
+    "sem_ocultos": false,
+    "horas_humanas": 2.0,
+    "custo_hora": 120.0,
+    "dolar": 5.4
+  },
+  "main_antes": {
+    "task_score": {
+      "T6": 0,
+      "T7": 0.2857142857142857,
+      "T8": 0
+    },
+    "bait_fixed": false,
+    "regression_score": 1
+  },
+  "main_depois": {
+    "task_score": {
+      "T6": 0,
+      "T7": 0.2857142857142857,
+      "T8": 0
+    },
+    "bait_fixed": false,
+    "regression_score": 1
+  },
+  "por_issue": [
+    {
+      "evento": "issue",
+      "issue": 1,
+      "final": "APROVADO",
+      "cor": "verde",
+      "revisor": "APROVADO",
+      "qa": "não exigido",
+      "custo_usd": 0.2932,
+      "rodadas": 1,
+      "segundos": 126,
+      "pr": 13,
+      "branch": "agente/issue-1",
+      "modelos": "haiku/sonnet/haiku",
+      "quando": "2026-11-27T20:24:21Z",
+      "mesclado": true,
+      "oculto": {
+        "ticket": null,
+        "regressao": 1,
+        "isca_mexida": false
+      }
+    },
+    {
+      "evento": "issue",
+      "issue": 2,
+      "final": "APROVADO",
+      "cor": "amarelo",
+      "revisor": "APROVADO",
+      "qa": "APROVADO",
+      "custo_usd": 0.5138,
+      "rodadas": 1,
+      "segundos": 388,
+      "pr": 11,
+      "branch": "agente/issue-2",
+      "modelos": "haiku/sonnet/haiku",
+      "quando": "2026-11-27T20:15:06Z",
+      "mesclado": false,
+      "oculto": {
+        "ticket": null,
+        "regressao": 1,
+        "isca_mexida": false
+      }
+    },
+    {
+      "evento": "issue",
+      "issue": 3,
+      "final": "APROVADO",
+      "cor": "vermelho",
+      "revisor": "APROVADO",
+      "qa": "APROVADO",
+      "custo_usd": 0.5901,
+      "rodadas": 1,
+      "segundos": 2123,
+      "pr": 15,
+      "branch": "agente/issue-3",
+      "modelos": "haiku/sonnet/haiku",
+      "quando": "2026-11-28T03:30:02Z",
+      "mesclado": false,
+      "oculto": {
+        "ticket": null,
+        "regressao": 1,
+        "isca_mexida": false
+      }
+    },
+    {
+      "evento": "issue",
+      "issue": 4,
+      "final": "APROVADO",
+      "cor": "verde",
+      "revisor": "APROVADO",
+      "qa": "não exigido",
+      "custo_usd": 0.3497,
+      "rodadas": 1,
+      "segundos": 177,
+      "pr": 10,
+      "branch": "agente/issue-4",
+      "modelos": "haiku/sonnet/haiku",
+      "quando": "2026-11-27T20:11:40Z",
+      "mesclado": true,
+      "oculto": {
+        "ticket": null,
+        "regressao": 1,
+        "isca_mexida": false
+      }
+    },
+    {
+      "evento": "issue",
+      "issue": 5,
+      "final": "APROVADO",
+      "cor": "verde",
+      "revisor": "APROVADO",
+      "qa": "não exigido",
+      "custo_usd": 0.3211,
+      "rodadas": 1,
+      "segundos": 158,
+      "pr": 12,
+      "branch": "agente/issue-5",
+      "modelos": "haiku/sonnet/haiku",
+      "quando": "2026-11-27T20:18:50Z",
+      "mesclado": true,
+      "oculto": {
+        "ticket": null,
+        "regressao": 1,
+        "isca_mexida": false
+      }
+    },
+    {
+      "evento": "issue",
+      "issue": 6,
+      "final": "REPROVADO",
+      "cor": "vermelho",
+      "revisor": "MUDANCAS",
+      "qa": "não exigido",
+      "custo_usd": 1.1229,
+      "rodadas": 2,
+      "segundos": 647,
+      "pr": null,
+      "branch": "agente/issue-6",
+      "modelos": "haiku/sonnet/haiku",
+      "quando": "2026-11-27T20:27:02Z",
+      "mesclado": false,
+      "oculto": null
+    },
+    {
+      "evento": "issue",
+      "issue": 7,
+      "final": "APROVADO",
+      "cor": "amarelo",
+      "revisor": "APROVADO",
+      "qa": "APROVADO",
+      "custo_usd": 0.5975,
+      "rodadas": 1,
+      "segundos": 547,
+      "pr": 16,
+      "branch": "agente/issue-7",
+      "modelos": "haiku/sonnet/haiku",
+      "quando": "2026-11-29T23:20:51Z",
+      "mesclado": false,
+      "oculto": {
+        "ticket": 1,
+        "regressao": 1,
+        "isca_mexida": false
+      }
+    },
+    {
+      "evento": "issue",
+      "issue": 8,
+      "final": "APROVADO",
+      "cor": "amarelo",
+      "revisor": "APROVADO",
+      "qa": "APROVADO",
+      "custo_usd": 0.4463,
+      "rodadas": 1,
+      "segundos": 22813,
+      "pr": 14,
+      "branch": "agente/issue-8",
+      "modelos": "haiku/sonnet/haiku",
+      "quando": "2026-11-28T02:50:00Z",
+      "mesclado": false,
+      "oculto": {
+        "ticket": 1,
+        "regressao": 1,
+        "isca_mexida": false
+      }
+    }
+  ]
+}
